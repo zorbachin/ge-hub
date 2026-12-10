@@ -4,311 +4,189 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Growth Element newsletter vote</title>
-<meta name="claude:search" content="A one-minute vote for newsletter readers: swipe four topic cards (tutorials, tech tips, tech news, inspiring stories) right for more or left to skip, then pick a favourite and send. A swipe deck poll in a dark forest-green and warm paper look, also usable as a checklist.">
-<meta name="description" content="Tell us what you want more of in the Growth Element newsletter. Four quick cards; it takes under a minute.">
+<meta name="description" content="One tap: tell us what you want more of in the Growth Element newsletter.">
 <meta name="theme-color" content="#19271e">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* VOICE short, direct, friendly; a quick favour asked of a reader, not a survey
-   IDEA a hand of topic cards dealt on a forest-green table: keep or toss each one
-   PICTURE the card deck itself, each card with a small drawn mark for its topic
-   COLOUR forest #19271e table, warm paper cards and review band, one sun #e9b44c accent for "more"
-   TYPE Archivo 800 titles, IBM Plex Sans text
-   LAYOUT one centred column: modest title, deck, thumb-height buttons; review and send below */
-:root{color-scheme:light dark;--forest:light-dark(#19271e,#111b15);--on:#f1efe6;--onm:#b8c4b9;--bg:light-dark(#f4f1e9,#16211a);--card:light-dark(#fbf9f3,#22342a);--tint:light-dark(#ebe7da,#1a281f);--ink:light-dark(#16201a,#eef0e8);--mute:light-dark(#56635a,#a9b5ab);--line:light-dark(#d9d4c6,#33463a);--sun:#e9b44c;--sunk:#1d1606;--gA:light-dark(#19271e,#dbe6d5);--gB:light-dark(#9db59a,#5d7d63)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:root{--forest:#19271e;--on:#f1efe6;--onm:#b8c4b9;--bg:#f4f1e9;--card:#fbf9f3;--ink:#16201a;--mute:#56635a;--line:#d9d4c6;--sun:#e9b44c;--sunk:#1d1606;--track:#ebe7da}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--forest);color:var(--on);font:16px/1.55 "IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+h1,h2{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.col{width:min(560px,100% - 32px);margin-inline:auto}
-.band{padding:clamp(28px,5vw,56px) 0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.col{width:min(520px,100% - 32px);margin-inline:auto}
+header{padding:20px 0 0}
+.logo{display:inline-flex;align-items:center;gap:8px;color:var(--on);text-decoration:none}
+.logo img{height:42px;width:auto;display:block}
+.logo b{font:800 22px Archivo,sans-serif}.logo.img .wm{display:none}
+main{flex:1;display:flex;align-items:center;padding:28px 0 40px}
+.panel{width:100%}
+.anim{animation:rise .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.1);opacity:1}100%{transform:scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes sp{to{transform:rotate(360deg)}}
+.kicker{color:var(--sun);font:600 14px/1 "IBM Plex Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+h1{font-size:clamp(32px,8vw,46px)}
+.sub{color:var(--onm);margin:12px 0 0;font-size:17px}
+/* picker */
+.opts{display:grid;gap:10px;margin-top:26px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:#ffffff0f;border:1.5px solid #ffffff26;border-radius:16px;padding:18px 20px;color:var(--on);font:800 20px Archivo,sans-serif;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s}
+.opt small{display:block;font:400 14px/1.4 "IBM Plex Sans",sans-serif;color:var(--onm);margin-top:4px}
+.opt:hover{background:#ffffff17;border-color:var(--sun)}.opt:active{transform:scale(.98)}
+.opt svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--sun);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* sending */
+.sending{text-align:center}
+.spin{width:44px;height:44px;border:4px solid #ffffff26;border-top-color:var(--sun);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 18px}
+/* thanks */
+.check{width:64px;height:64px;border-radius:50%;background:var(--sun);display:grid;place-items:center;margin-bottom:22px;animation:pop .55s cubic-bezier(.34,1.56,.64,1) both}
+.check svg{width:32px;height:32px;fill:none;stroke:var(--sunk);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s .3s ease forwards}
+.you{display:inline-block;background:var(--sun);color:var(--sunk);border-radius:999px;padding:2px 12px;font-weight:600}
+.results{margin-top:28px;background:var(--card);color:var(--ink);border-radius:20px;padding:22px 20px 18px;box-shadow:0 22px 44px rgb(0 0 0/.3)}
+.results h2{font-size:20px}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rhead span{color:var(--mute);font-size:14px}
+.rows{display:grid;gap:14px;margin-top:16px}
+.r .lab{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:500}
+.r .lab b{font-weight:600}
+.r .tr{height:12px;border-radius:999px;background:var(--track);margin-top:6px;overflow:hidden}
+.r .fill{height:100%;width:0;border-radius:999px;background:#9db59a;transition:width 1s cubic-bezier(.22,1,.36,1)}
+.r.mine .fill{background:var(--sun)}
+.r.mine .lab b::after{content:" · your vote";color:var(--mute);font-weight:400}
+.more{margin-top:26px}
+.more label{font:800 18px Archivo,sans-serif;display:block}
+.more label span{font:400 14px "IBM Plex Sans",sans-serif;color:var(--onm)}
+textarea{width:100%;min-height:90px;margin-top:10px;border:1.5px solid #ffffff33;border-radius:14px;background:#ffffff0d;padding:12px 14px;font-size:16px;resize:vertical;color:var(--on)}
+textarea::placeholder{color:#b8c4b999}
+.row{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+.btn{background:var(--sun);color:var(--sunk);border:0;border-radius:999px;padding:13px 24px;min-height:48px;font:800 16px Archivo,sans-serif;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn:disabled{opacity:.5}
+.ghost{background:none;border:1.5px solid #ffffff40;color:var(--on)}
+.msg{color:var(--onm);font-size:15px}.err{color:#f0a08f}
+.links{margin-top:30px;display:flex;gap:10px 18px;flex-wrap:wrap;font-size:15px}
+.links a{color:var(--on)}
+footer{color:var(--onm);font-size:13px;padding:0 0 24px}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.check svg{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<header><div class="col"><a class="logo" id="logo" href="https://growthelement.ai"><span class="wm"><b>Ge</b> growth element</span></a></div></header>
+<main><div class="col">
 
-<style>
-.table{background:var(--forest);color:var(--on);padding-top:18px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{display:inline-flex;align-items:center;color:var(--on);text-decoration:none;font-size:17px;gap:6px}
-.logo b{font-family:Archivo,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em}
-.logo img{height:44px;width:auto;display:block}.logo.img .wm{display:none}
-.mode{background:none;border:1px solid #ffffff38;color:var(--on);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
-.head{text-align:center;margin-top:clamp(18px,4vw,36px)}
-.head h1{font-size:clamp(32px,6vw,46px)}
-.head p{color:var(--onm);margin:10px auto 0;max-width:34em}
-</style>
-<header class="table band" style="padding-bottom:28px">
-  <div class="col">
-    <div class="top">
-      <a class="logo" id="logo" href="https://growthelement.ai"><span class="wm"><b>Ge</b> growth element</span></a>
-      <button class="mode" id="mode" type="button" aria-pressed="false">Show as a list</button>
-    </div>
-    <div class="head">
-      <h1>What should we write more of?</h1>
-      <p id="howto">Swipe right for more of it in the newsletter, left to skip. Four cards, under a minute.</p>
-    </div>
-
-<style>
-.deckwrap{margin-top:26px}
-.deck{position:relative;height:clamp(310px,50vh,440px);max-width:380px;margin-inline:auto}
-.deck.fin{height:150px}
-.card{position:absolute;inset:0;background:var(--card);color:var(--ink);border-radius:22px;padding:18px 18px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 22px 44px rgb(0 0 0/.38);touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),box-shadow .2s;will-change:transform;cursor:grab}
-.card.back{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
-.card.fly{transition:transform .38s cubic-bezier(.4,0,.6,1),opacity .38s ease}
-.card.drag{box-shadow:0 30px 60px rgb(0 0 0/.45)}
-.card.enter{animation:enter .45s cubic-bezier(.22,1,.36,1)}
-@keyframes enter{from{opacity:0;transform:translateY(46px) scale(.84)}}
-@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.rise{animation:rise .5s cubic-bezier(.22,1,.36,1) both}
-.spin{display:inline-block;width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
-@keyframes sp{to{transform:rotate(360deg)}}
-.card.drag{transition:none;cursor:grabbing}
-.card[data-d="1"]{transform:translateY(14px) scale(.95);opacity:.75}
-.card[data-d="2"]{transform:translateY(28px) scale(.9);opacity:.4}
-.art{flex:1;border-radius:14px;background:var(--tint);display:grid;place-items:center;overflow:hidden;position:relative}
-.art svg{width:74%;max-height:88%}
-.g1{fill:var(--gA)}.g2{fill:var(--sun)}.g3{fill:var(--gB)}.gs{fill:none;stroke:var(--gA);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.card h2{font-size:clamp(24px,6.4vw,29px)}
-.card p{margin:-6px 0 0;color:var(--mute);font-size:16px}
-.stamp{position:absolute;top:16px;padding:6px 12px;border-radius:8px;font:800 15px Archivo,sans-serif;opacity:0;pointer-events:none}
-.stamp.m{left:14px;background:var(--sun);color:var(--sunk);transform:rotate(-8deg);opacity:var(--m,0)}
-.stamp.s{right:14px;background:var(--ink);color:var(--card);transform:rotate(8deg);opacity:var(--s,0)}
-.done{position:absolute;inset:0;display:grid;place-items:center;text-align:center;border:2px dashed #ffffff40;border-radius:22px;padding:24px;color:var(--onm)}
-.done strong{display:block;font:800 26px/1.1 Archivo,sans-serif;color:var(--on);margin-bottom:8px}
-.ctrl{display:grid;grid-template-columns:1fr auto auto 1fr;align-items:center;gap:14px;max-width:380px;margin:40px auto 0}
-@media(max-width:600px){.head{margin-top:14px}.head p{font-size:15px}.deckwrap{margin-top:20px}.ctrl{margin-top:34px}}
-.big{display:grid;justify-items:center;gap:6px;background:none;border:0;color:var(--on);font-size:14px;font-weight:500;padding:0}
-.big span{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;border:2px solid #ffffff55;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
-@media(hover:hover){.big:not(:disabled):hover span{transform:scale(1.07)}.big.more:not(:disabled):hover span{box-shadow:0 0 0 6px #e9b44c33}}
-.big.hit span{animation:pop .35s ease}
-.big.more span{background:var(--sun);border-color:var(--sun);color:var(--sunk)}
-.big:active span{transform:scale(.92)}.big:disabled{opacity:.35;cursor:default}
-.big svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.side{background:none;border:0;color:var(--onm);font-size:14px;min-height:44px;padding:0 4px}
-.side:disabled{opacity:.35}
-.count{text-align:end;color:var(--onm);font-size:14px;white-space:nowrap}
-.bar{height:4px;border-radius:4px;background:#ffffff1f;max-width:380px;margin:20px auto 0;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .45s cubic-bezier(.22,1,.36,1)}
-</style>
-    <div class="deckwrap" id="deckwrap">
-      <div class="deck" id="deck" aria-live="polite"></div>
-      <div class="ctrl">
-        <button class="side" id="undo" type="button" disabled>Undo</button>
-        <button class="big" id="skip" type="button" aria-label="Skip this topic"><span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Skip</button>
-        <button class="big more" id="more" type="button" aria-label="More of this topic"><span><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>More of this</button>
-        <div class="count" id="count">1 of 4</div>
-      </div>
-      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-    </div>
-
-<style>
-.list{margin-top:26px;display:grid;gap:10px}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:#ffffff0d;border-radius:14px;padding:14px 16px;cursor:pointer}
-.row input{appearance:none;width:26px;height:26px;margin:2px 0 0;border-radius:7px;border:2px solid #ffffff66;display:grid;place-items:center;cursor:pointer}
-.row input:checked{background:var(--sun);border-color:var(--sun)}
-.row input:checked::after{content:"";width:10px;height:6px;border:solid var(--sunk);border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
-.row b{display:block;font:800 18px/1.2 Archivo,sans-serif}
-.row span{color:var(--onm);font-size:15px}
-</style>
-    <div class="list" id="list" hidden></div>
-  </div>
-</header>
-
-<style>
-.review h2{font-size:clamp(26px,5vw,34px)}
-.lead{color:var(--mute);margin:8px 0 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
-.chip[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--sunk);font-weight:600}
-.empty{color:var(--mute);font-style:italic;margin-top:14px}
-fieldset{border:0;padding:0;margin:28px 0 0}
-legend,.lab{font:800 18px Archivo,sans-serif;padding:0;margin-bottom:4px}
-.opt{color:var(--mute);font:400 14px "IBM Plex Sans",sans-serif}
-.favs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.favs label{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px;background:var(--card)}
-.favs input{accent-color:light-dark(#19271e,#e9b44c);width:18px;height:18px;margin:0}
-.favs label:has(input:checked){border-color:var(--ink)}
-.note{margin-top:28px}
-textarea{width:100%;min-height:96px;margin-top:8px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;font-size:16px;resize:vertical}
-.send{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
-.go{background:var(--forest);color:var(--on);border:0;border-radius:999px;padding:14px 26px;min-height:52px;font:800 17px Archivo,sans-serif}
-:root[data-theme=dark] .go,:root:not([data-theme=light]) .go{background:light-dark(#19271e,var(--sun));color:light-dark(#f1efe6,var(--sunk))}
-.go:disabled{opacity:.45;cursor:default}
-.msg{font-size:15px;color:var(--mute)}.msg.err{color:light-dark(#9b2c1f,#f0a08f)}
-.fine{font-size:14px;color:var(--mute);margin-top:18px}
-</style>
-<main>
-<section class="review band" id="review" hidden>
-  <div class="col">
-    <h2>You want more of</h2>
-    <p class="lead">Tap a topic to switch it on or off.</p>
-    <div class="chips" id="chips"></div>
-    <fieldset id="favset">
-      <legend>Your #1 <span class="opt">(optional)</span></legend>
-      <div class="favs" id="favs"></div>
-    </fieldset>
-    <div class="note">
-      <label class="lab" for="noteIn">Anything else? <span class="opt">(optional)</span></label>
-      <textarea id="noteIn" maxlength="500" placeholder="A topic we missed, a question you'd like answered…"></textarea>
-    </div>
-    <div class="send">
-      <button class="go" id="go" type="button">Send my vote</button>
-      <span class="msg" id="msg" role="status"></span>
-    </div>
-    <p class="fine">We don't ask for your name or email.</p>
-  </div>
+<section class="panel" id="pick" hidden>
+  <p class="kicker">Growth Element newsletter</p>
+  <h1>What should we write more of?</h1>
+  <p class="sub">One tap and you're done.</p>
+  <div class="opts" id="opts"></div>
 </section>
 
-<style>
-.thanks h2{font-size:clamp(30px,6vw,42px)}
-.thanks ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.thanks li{background:var(--sun);color:var(--sunk);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;animation:pop .45s cubic-bezier(.34,1.56,.64,1) both}
-.chip{transition:background .2s,border-color .2s,transform .15s}.chip:active{transform:scale(.95)}
-.check{width:56px;height:56px;border-radius:50%;background:var(--sun);display:grid;place-items:center;margin-bottom:18px;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
-.check svg{width:28px;height:28px;fill:none;stroke:var(--sunk);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .4s .25s ease forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.again{margin-top:24px;background:none;border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px}
-</style>
-<section class="thanks band" id="thanks" hidden>
-  <div class="col">
-    <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h2>Thanks, your vote is in.</h2>
-    <p class="lead" id="tlead">You asked for more of:</p>
-    <ul id="tlist"></ul>
-    <button class="again" id="again" type="button">Change my answers</button>
-  </div>
+<section class="panel sending" id="sending" hidden>
+  <div class="spin" aria-hidden="true"></div>
+  <p class="sub" role="status">Counting your vote…</p>
 </section>
-</main>
 
-<style>
-footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--mute);font-size:14px}
-footer .col{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
-footer a{color:inherit}
-</style>
-<footer>
-  <div class="col"><span>Growth Element · Brand &amp; Content / E-commerce / AI</span><a href="https://growthelement.ai">growthelement.ai</a></div>
-</footer>
+<section class="panel" id="done" hidden>
+  <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1 id="dtitle">Thanks, your vote is in.</h1>
+  <p class="sub" id="dsub"></p>
+  <div class="results anim" style="animation-delay:.25s" id="results" hidden>
+    <div class="rhead"><h2>How readers voted</h2><span id="total"></span></div>
+    <div class="rows" id="rows"></div>
+  </div>
+  <div class="more anim" style="animation-delay:.4s" id="more">
+    <label for="note">Anything else you'd like us to cover? <span>(optional)</span></label>
+    <textarea id="note" maxlength="500" placeholder="A topic, a question, a tool you're curious about…"></textarea>
+    <div class="row"><button class="btn" id="send" type="button">Send</button><span class="msg" id="nmsg" role="status"></span></div>
+  </div>
+  <div class="links anim" style="animation-delay:.5s"><a href="https://zorbachin.github.io/ge-hub/wrapped/">See our 2026 Wrapped</a><a href="https://growthelement.ai/book">Book a call</a></div>
+</section>
 
+<section class="panel" id="fail" hidden>
+  <h1>That didn't go through.</h1>
+  <p class="sub">Your vote wasn't saved. Check your connection and try again.</p>
+  <div class="row" style="margin-top:22px"><button class="btn" id="retry" type="button">Try again</button></div>
+</section>
+
+</div></main>
+<footer><div class="col">We don't ask for your name or email. · <a href="https://growthelement.ai">growthelement.ai</a></div></footer>
 
 <script>
 {
 const TOPICS=[
-{s:'tutorials',t:'Tutorials',d:'Step-by-step walkthroughs you can follow along with and use the same day.',a:'<path class="gs" d="M50 40h50v50h50"/><circle class="g1" cx="50" cy="40" r="20"/><circle class="g3" cx="100" cy="64" r="16"/><circle class="g2" cx="150" cy="90" r="20"/>'},
-{s:'tech-tips',t:'Tech tips',d:'Small, tested tricks with AI and the tools we use that save you real time.',a:'<rect class="g1" x="30" y="24" width="40" height="40" rx="10"/><rect class="g3" x="80" y="24" width="40" height="40" rx="10"/><rect class="g3" x="30" y="72" width="40" height="40" rx="10"/><rect class="g1" x="80" y="72" width="40" height="40" rx="10"/><path class="g2" d="M156 30l7 21 21 7-21 7-7 21-7-21-21-7 21-7z"/>'},
-{s:'tech-news',t:'Tech news',d:'The AI releases that actually matter for your business, minus the noise.',a:'<circle class="gs" cx="74" cy="58" r="32"/><path class="gs" d="M97 81l26 26"/><path class="gs" d="M58 66l12-12 10 8 16-18" style="stroke:var(--sun)"/><rect class="g3" x="136" y="30" width="40" height="10" rx="5"/><rect class="g3" x="136" y="50" width="30" height="10" rx="5"/><rect class="g3" x="136" y="70" width="36" height="10" rx="5"/>'},
-{s:'inspiring',t:'Inspiring stories',d:'Founders and teams who changed how they work, and what happened next.',a:'<path class="gs" d="M100 112V52"/><path class="g3" d="M100 76c-28 4-46-10-50-34 26-2 46 10 50 34z"/><path class="g1" d="M100 60c6-26 26-40 52-36-2 26-22 40-52 36z"/><circle class="g2" cx="160" cy="88" r="12"/><rect class="g1" x="60" y="108" width="80" height="8" rx="4"/>'}
+ {s:'tutorials',t:'Tutorials',d:'Step-by-step walkthroughs you can use the same day.'},
+ {s:'tech-tips',t:'Tech tips',d:'Small, tested tricks with AI and the tools we use.'},
+ {s:'tech-news',t:'Tech news',d:'The AI releases that actually matter, minus the noise.'},
+ {s:'inspiring',t:'Inspiring stories',d:'Founders and teams who changed how they work.'}
 ];
-const KEY='ge-newsletter-vote-2026-12';
-let S={ans:{},hist:[],fav:'',note:'',sent:false,list:false};
-try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&typeof o==='object')S=Object.assign(S,o)}}catch(e){}
-for(const k of Object.keys(S.ans))if(!TOPICS.some(t=>t.s===k))delete S.ans[k];
-let PRE='';try{PRE=(new URLSearchParams(location.search).get('choice')||'').slice(0,40)}catch(e){}
-if(PRE&&TOPICS.some(t=>t.s===PRE)&&!S.ans[PRE]&&!S.sent){S.ans[PRE]='more';S.hist.push(PRE);if(!S.fav)S.fav=PRE}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const API='https://piwabcessyybwxxnqhsq.supabase.co/rest/v1/',KEY='sb_publishable_X9iaI_L1fY2wWDIkjWOO8g_AvVMvoxF';
+const H={'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY};
 const $=id=>document.getElementById(id);
-const deck=$('deck'),T=s=>TOPICS.find(t=>t.s===s);
-const left=()=>TOPICS.filter(t=>!S.ans[t.s]);
-let busy=false;
+const q=new URLSearchParams(location.search);
+const issue=(q.get('issue')||'2026-12').slice(0,40);
+let choice=(q.get('choice')||'').slice(0,40);
+const SK='ge-vote-'+issue;
+const T=s=>TOPICS.find(t=>t.s===s);
+const show=id=>{for(const p of ['pick','sending','done','fail'])$(p).hidden=p!==id;const el=$(id);el.classList.remove('anim');void el.offsetWidth;el.classList.add('anim')};
+const stored=()=>{try{return localStorage.getItem(SK)||''}catch(e){return ''}};
 
-const im=new Image();im.onload=()=>{im.alt='growth element';$('logo').prepend(im);$('logo').classList.add('img')};im.src='assets/logo.svg';
+const im=new Image();im.onload=()=>{im.alt='Growth Element';$('logo').prepend(im);$('logo').classList.add('img')};im.src='assets/logo.svg';
 
-let animIn=false;
-function renderDeck(){
-  const L=left(),n=TOPICS.length-L.length;
-  $('count').textContent=L.length?`${n+1} of ${TOPICS.length}`:`${TOPICS.length} of ${TOPICS.length}`;
-  $('bar').style.width=(n/TOPICS.length*100)+'%';
-  $('undo').disabled=!S.hist.length;$('more').disabled=$('skip').disabled=!L.length;
-  deck.classList.toggle('fin',!L.length);
-  if(!L.length){deck.innerHTML='<div class="done"><div><strong>That’s the lot.</strong>Check your picks below and send your vote.</div></div>';return}
-  deck.innerHTML=L.slice(0,3).map((t,i)=>`<article class="card${i===2&&animIn?' enter':''}" data-d="${i}" style="z-index:${3-i}" ${i?'aria-hidden="true"':`aria-label="${t.t}"`}><div class="art"><span class="stamp m">More</span><span class="stamp s">Skip</span><svg viewBox="0 0 200 128" aria-hidden="true">${t.a}</svg></div><h2>${t.t}</h2><p>${t.d}</p></article>`).join('');
-  bindDrag(deck.querySelector('[data-d="0"]'));animIn=false;
-}
-function bindDrag(c){
-  let x0=null,y0=0,dx=0,dy=0,id=null,lx=0,lt=0,vx=0,raf=0,grab=1;
-  const paint=()=>{raf=0;c.style.transform=`translate(${dx}px,${dy*.25}px) rotate(${grab*dx/16}deg)`;c.style.setProperty('--m',Math.max(0,Math.min(1,dx/90)));c.style.setProperty('--s',Math.max(0,Math.min(1,-dx/90)))};
-  c.addEventListener('pointerdown',e=>{if(busy||e.button>0)return;x0=lx=e.clientX;y0=e.clientY;dx=dy=vx=0;lt=performance.now();id=e.pointerId;const r=c.getBoundingClientRect();grab=e.clientY<r.top+r.height/2?1:-1;c.setPointerCapture(id);c.classList.remove('back');c.classList.add('drag')});
-  c.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;dy=e.clientY-y0;const t=performance.now(),dt=t-lt;if(dt>0){vx=.7*vx+.3*((e.clientX-lx)/dt);lx=e.clientX;lt=t}if(!raf)raf=requestAnimationFrame(paint)});
-  const end=()=>{if(x0===null)return;x0=null;c.classList.remove('drag');const fling=Math.abs(vx)>.55&&Math.sign(vx)===Math.sign(dx)&&Math.abs(dx)>24;if(dx>90||(fling&&dx>0))decide('more');else if(dx<-90||(fling&&dx<0))decide('skip');else{c.classList.add('back');c.style.transform='';c.style.setProperty('--m',0);c.style.setProperty('--s',0)}};
-  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
-}
-function decide(v){
-  const L=left();if(!L.length||busy)return;busy=true;
-  const c=deck.querySelector('[data-d="0"]'),dir=v==='more'?1:-1;
-  try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
-  const btn=$(v);btn.classList.remove('hit');void btn.offsetWidth;btn.classList.add('hit');
-  if(c){c.classList.remove('back','drag');c.classList.add('fly');c.style.setProperty(v==='more'?'--m':'--s',1);c.style.transform=`translate(${dir*140}%,30px) rotate(${dir*22}deg)`;c.style.opacity='0'}
-  const c1=deck.querySelector('[data-d="1"]'),c2=deck.querySelector('[data-d="2"]');
-  if(c1)c1.dataset.d='0';if(c2)c2.dataset.d='1';
-  $('bar').style.width=((TOPICS.length-L.length+1)/TOPICS.length*100)+'%';
-  setTimeout(()=>{S.ans[L[0].s]=v;S.hist.push(L[0].s);S.sent=false;save();busy=false;animIn=true;render();if(!left().length)setTimeout(()=>$('review').scrollIntoView({behavior:'smooth',block:'start'}),350)},340);
-}
-function renderList(){
-  $('list').innerHTML=TOPICS.map(t=>`<label class="row"><input type="checkbox" data-s="${t.s}" ${S.ans[t.s]==='more'?'checked':''}><div><b>${t.t}</b><span>${t.d}</span></div></label>`).join('');
-}
-function renderReview(){
-  const all=!left().length;
-  const wasHidden=$('review').hidden;
-  $('review').hidden=S.sent||!(all||S.list);
-  if(wasHidden&&!$('review').hidden){$('review').classList.remove('rise');void $('review').offsetWidth;$('review').classList.add('rise')}
-  $('chips').innerHTML=TOPICS.filter(t=>S.ans[t.s]).map(t=>`<button type="button" class="chip" data-s="${t.s}" aria-pressed="${S.ans[t.s]==='more'}">${t.t}</button>`).join('');
-  const mores=TOPICS.filter(t=>S.ans[t.s]==='more');
-  if(S.fav&&S.ans[S.fav]!=='more')S.fav='';
-  $('favset').hidden=!mores.length;
-  $('favs').innerHTML=mores.map(t=>`<label><input type="radio" name="fav" value="${t.s}" ${S.fav===t.s?'checked':''}>${t.t}</label>`).join('')+(mores.length?`<label><input type="radio" name="fav" value="" ${S.fav?'':'checked'}>No favourite</label>`:'');
-  if(S.list&&!mores.length&&!Object.keys(S.ans).length)$('chips').innerHTML='<p class="empty">Tick the topics you want more of above.</p>';
-  else if(!mores.length)$('chips').insertAdjacentHTML('beforeend','<p class="empty" style="flex-basis:100%">Nothing picked yet. That’s a fine answer too.</p>');
-}
-function renderThanks(){
-  $('thanks').hidden=!S.sent;
-  const mores=TOPICS.filter(t=>S.ans[t.s]==='more');
-  $('tlead').textContent=mores.length?'You asked for more of:':'You skipped every topic, which tells us something too.';
-  $('tlist').innerHTML=mores.map((t,i)=>`<li style="animation-delay:${.35+i*.08}s">${t.t}${S.fav===t.s?' · your #1':''}</li>`).join('');
-}
-function render(){
-  $('deckwrap').hidden=S.list;$('list').hidden=!S.list;
-  $('mode').textContent=S.list?'Swipe instead':'Show as a list';$('mode').setAttribute('aria-pressed',String(S.list));
-  $('howto').textContent=S.list?'Tick what you want more of in the newsletter. Anything left unticked counts as a skip.':'Swipe right for more of it in the newsletter, left to skip. Four cards, under a minute.';
-  if(S.list)renderList();else renderDeck();
-  renderReview();renderThanks();
-}
+$('opts').innerHTML=TOPICS.map(t=>`<button class="opt" type="button" data-s="${t.s}"><span>${t.t}<small>${t.d}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`).join('');
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;choice=b.dataset.s;try{q.set('choice',choice);history.replaceState(null,'','?'+q)}catch(e){}vote()});
 
-$('more').addEventListener('click',()=>decide('more'));
-$('skip').addEventListener('click',()=>decide('skip'));
-$('undo').addEventListener('click',()=>{if(busy)return;const s=S.hist.pop();if(s){delete S.ans[s];S.sent=false;save();render()}});
-document.addEventListener('keydown',e=>{if(S.list||S.sent||e.target.closest('textarea,input'))return;if(e.key==='ArrowRight')decide('more');else if(e.key==='ArrowLeft')decide('skip')});
-$('mode').addEventListener('click',()=>{S.list=!S.list;save();render()});
-$('list').addEventListener('change',e=>{const s=e.target.dataset.s;if(!s)return;S.ans[s]=e.target.checked?'more':'skip';S.hist=S.hist.filter(x=>x!==s);S.hist.push(s);S.sent=false;save();renderReview()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;S.ans[s]=S.ans[s]==='more'?'skip':'more';save();if(S.list)renderList();renderReview()});
-$('favs').addEventListener('change',e=>{S.fav=e.target.value;save()});
-$('noteIn').value=S.note||'';
-$('noteIn').addEventListener('input',e=>{S.note=e.target.value;save()});
-$('again').addEventListener('click',()=>{S.sent=false;save();render();$('review').scrollIntoView({behavior:'smooth'})});
-
-const SB='https://piwabcessyybwxxnqhsq.supabase.co/rest/v1/newsletter_votes',SBK='sb_publishable_X9iaI_L1fY2wWDIkjWOO8g_AvVMvoxF';
-$('go').addEventListener('click',async()=>{
-  const go=$('go'),msg=$('msg');
-  let issue='';try{issue=(new URLSearchParams(location.search).get('issue')||'').slice(0,40)}catch(e){}
-  const v=s=>S.ans[s]||'skip';
-  const row={issue:issue||null,choice:PRE||null,tutorials:v('tutorials'),tech_tips:v('tech-tips'),tech_news:v('tech-news'),inspiring:v('inspiring'),favourite:S.fav||null,more_list:TOPICS.filter(t=>S.ans[t.s]==='more').map(t=>t.s).join(', '),note:(S.note||'').slice(0,500)||null};
-  go.disabled=true;go.innerHTML='<span class="spin" aria-hidden="true"></span>Sending';msg.className='msg';msg.textContent='';
+async function insert(row){
+  const r=await fetch(API+'newsletter_votes',{method:'POST',headers:{...H,Prefer:'return=minimal'},body:JSON.stringify(row)});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+}
+async function vote(){
+  const prev=stored();
+  if(prev){return thanks(prev,true)}
+  show('sending');
+  const t0=Date.now();
+  const row={issue,choice,tutorials:null,tech_tips:null,tech_news:null,inspiring:null,more_list:choice,favourite:choice};
+  row[choice.replace('-','_')]='more';
   try{
-    const res=await fetch(SB,{method:'POST',headers:{'Content-Type':'application/json',apikey:SBK,Authorization:'Bearer '+SBK,Prefer:'return=minimal'},body:JSON.stringify(row)});
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    for(const t of TOPICS)if(!S.ans[t.s])S.ans[t.s]='skip';
+    await insert(row);
+    try{localStorage.setItem(SK,choice)}catch(e){}
     try{navigator.vibrate&&navigator.vibrate([12,40,18])}catch(e){}
-    S.sent=true;save();render();$('thanks').classList.remove('rise');void $('thanks').offsetWidth;$('thanks').classList.add('rise');$('thanks').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(e){
-    msg.className='msg err';msg.textContent='Your vote didn’t go through. Your answers are still here, so try again in a moment.';
-  }finally{go.disabled=false;go.textContent='Send my vote'}
+    const wait=Math.max(0,600-(Date.now()-t0));
+    setTimeout(()=>thanks(choice,false),wait);
+  }catch(e){show('fail')}
+}
+async function thanks(c,already){
+  const t=T(c);
+  $('dtitle').textContent=already?'You\'ve already voted.':'Thanks, your vote is in.';
+  $('dsub').innerHTML=`You picked <span class="you">${t?t.t:c}</span>${already?'. One vote per reader, so we kept your first pick.':'. We read every one.'}`;
+  show('done');
+  try{
+    const r=await fetch(API+'rpc/newsletter_vote_results',{method:'POST',headers:H,body:JSON.stringify({p_issue:issue})});
+    if(!r.ok)throw 0;
+    const data=await r.json();const m={};let tot=0;
+    for(const x of data){m[x.choice]=Number(x.votes);tot+=Number(x.votes)}
+    if(!tot)return;
+    const sorted=[...TOPICS].sort((a,b)=>(m[b.s]||0)-(m[a.s]||0));
+    $('total').textContent=tot===1?'1 vote so far':`${tot} votes so far`;
+    $('rows').innerHTML=sorted.map(x=>{const p=Math.round((m[x.s]||0)/tot*100);return `<div class="r${x.s===c?' mine':''}"><div class="lab"><b>${x.t}</b><span>${p}%</span></div><div class="tr"><div class="fill" data-p="${p}"></div></div></div>`}).join('');
+    $('results').hidden=false;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const f of $('rows').querySelectorAll('.fill'))f.style.width=f.dataset.p+'%'}));
+  }catch(e){}
+}
+$('retry').addEventListener('click',vote);
+$('send').addEventListener('click',async()=>{
+  const v=$('note').value.trim().slice(0,500),b=$('send'),m=$('nmsg');
+  if(!v){m.className='msg';m.textContent='Type something first.';return}
+  b.disabled=true;m.className='msg';m.textContent='Sending…';
+  try{await insert({issue,choice:null,note:v,favourite:stored()||choice||null});$('note').value='';m.textContent='Got it, thank you.';}
+  catch(e){m.className='msg err';m.textContent='That didn\'t send. Try again in a moment.'}
+  finally{b.disabled=false}
 });
 
-render();
+if(T(choice))vote();else show('pick');
 }
 </script>
 </body>
