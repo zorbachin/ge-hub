@@ -81,7 +81,7 @@ footer a{color:inherit}
 <section class="panel" id="pick" hidden>
   <p class="kicker">Growth Element newsletter</p>
   <h1>What should we write more of?</h1>
-  <p class="sub">One tap and you're done.</p>
+  <p class="sub">Tap one. That's your vote.</p>
   <div class="opts" id="opts"></div>
 </section>
 
@@ -98,12 +98,6 @@ footer a{color:inherit}
     <div class="rhead"><h2>How readers voted</h2><span id="total"></span></div>
     <div class="rows" id="rows"></div>
   </div>
-  <div class="more anim" style="animation-delay:.4s" id="more">
-    <label for="note">Anything else you'd like us to cover? <span>(optional)</span></label>
-    <textarea id="note" maxlength="500" placeholder="A topic, a question, a tool you're curious about…"></textarea>
-    <div class="row"><button class="btn" id="send" type="button">Send</button><span class="msg" id="nmsg" role="status"></span></div>
-  </div>
-  <div class="links anim" style="animation-delay:.5s"><a href="https://zorbachin.github.io/ge-hub/wrapped/">See our 2026 Wrapped</a><a href="https://growthelement.ai/book">Book a call</a></div>
 </section>
 
 <section class="panel" id="fail" hidden>
@@ -161,7 +155,7 @@ async function vote(){
 async function thanks(c,already){
   const t=T(c);
   $('dtitle').textContent=already?'You\'ve already voted.':'Thanks, your vote is in.';
-  $('dsub').innerHTML=`You picked <span class="you">${t?t.t:c}</span>${already?'. One vote per reader, so we kept your first pick.':'. We read every one.'}`;
+  $('dsub').innerHTML=`You picked <span class="you">${t?t.t:c}</span>${already?'. One vote per reader, so we kept your first pick.':'.'}`;
   show('done');
   try{
     const r=await fetch(API+'rpc/newsletter_vote_results',{method:'POST',headers:H,body:JSON.stringify({p_issue:issue})});
@@ -177,14 +171,6 @@ async function thanks(c,already){
   }catch(e){}
 }
 $('retry').addEventListener('click',vote);
-$('send').addEventListener('click',async()=>{
-  const v=$('note').value.trim().slice(0,500),b=$('send'),m=$('nmsg');
-  if(!v){m.className='msg';m.textContent='Type something first.';return}
-  b.disabled=true;m.className='msg';m.textContent='Sending…';
-  try{await insert({issue,choice:null,note:v,favourite:stored()||choice||null});$('note').value='';m.textContent='Got it, thank you.';}
-  catch(e){m.className='msg err';m.textContent='That didn\'t send. Try again in a moment.'}
-  finally{b.disabled=false}
-});
 
 if(T(choice))vote();else show('pick');
 }
