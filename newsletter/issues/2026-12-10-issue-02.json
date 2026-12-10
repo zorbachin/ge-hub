@@ -8,24 +8,33 @@
   "masthead_sub": "A weekly note from Zorba and Etan. What we built, what we learned, and one thing you can take for your own business.",
   "intro": [
     "Hey, it's Zorba and Etan.",
-    "Chanukah brings light into the winter darkness. A few small flames, night after night, and with them change and hope. This year the winter is extra dark and wet: Israel just had its wettest start to the rainy season in 35 years.",
-    "The year is closing too, and everyone wants growth. But growth asks you to change, and change is the hard part. AI releases are coming down like this rain right now. It looks like a tech revolution. It's really a habit one: the people who pull ahead are the ones willing to let go of how they did it yesterday.",
-    "<strong>So before you scroll, think of one change you've been putting off.</strong> We'll ask you about it at the bottom."
+    "Chanukah brings light into the winter darkness: one flame, then another, night after night. This winter is also wetter than most. Israel just had its wettest start to the rainy season in 35 years. Rain is a key element in producing growth.",
+    "As the year comes to an end, new beginnings are on the horizon, which means it's time to grow even more! We're a little obsessed with the G word, but growth means change, and change is the hard part, especially with new AI tools pouring in faster than most business owners can try them.",
+    "<strong>So before you scroll, think of one change you've been putting off.</strong>",
+    "(We'll get your vote below)"
   ],
   "section_label": "This week",
   "stories": [
     {
-      "kicker": "01 · Wrapped",
+      "kicker": "01 · New on the label",
+      "title": "The team is growing",
+      "images": [],
+      "body": [
+        "Israeli product and marketing pros are joining us to lead new projects and initiatives. Native Hebrew, local knowledge, and people who've built and launched ventures themselves. We are very excited!"
+      ]
+    },
+    {
+      "kicker": "02 · Wrapped",
       "title": "Growth Element Wrapped 2026",
       "images": [
         {
           "file": "img_wrapped.jpg",
-          "alt": "Three slides from Growth Element Wrapped 2026: the cover, a +35-40% biggest hit, and our first listens"
+          "alt": "Growth Element Wrapped 2026"
         }
       ],
       "body": [
-        "Fifty-two days on air. On October 21, two agencies walked into a room and came out as one company. So we did what your music app does in December and played our year back.",
-        "Top genres: AI storytelling, automation, and e-com growth. Biggest hit: one checkout fix for a gift shop in Anchorage, one pop-up gone, and monthly online sales up 35 to 40%. On repeat: prototype first, proposal second. First invoice paid November 19. Not bad for a debut."
+        "Fifty-two days of jamming together. On October 19, a filmmaker and a growth guy walked into a room and came out as one company. So we did what your music app does and played our year back.",
+        "Top genres: AI storytelling, automation and e-com growth. Biggest hit: a client was skeptical to sign up for a $480-a-year app, so we built our own version the same afternoon. On repeat: prototype first, proposal second. First invoice paid: November 19. Not bad for a debut."
       ],
       "link": {
         "label": "Swipe through our Wrapped",
@@ -33,22 +42,30 @@
       }
     },
     {
-      "kicker": "02 · Your vote",
+      "kicker": "03 · Your vote",
       "title": "Vote on what we write next",
       "images": [],
       "body": [
-        "A client with three partners needed to choose a name, and we had 32 researched options. So Etan built them a voting app: each partner swipes through the names and picks favorites. Nobody sees anyone else's picks until everyone has voted, so the favorite rises on its own instead of the loudest voice winning.",
-        "Now it's your turn. What do you want more of in this newsletter? Tap one below. That's your vote, and you'll see how everyone else voted.",
-        "<a href=\"https://zorbachin.github.io/ge-hub/vote/?issue=2026-12&amp;choice=tutorials\" style=\"display:inline-block;margin:0 8px 10px 0;padding:12px 18px;background:{{primary}};color:{{accent}};border-radius:8px;font-weight:700;text-decoration:none;font-size:15px;\">Tutorials</a><a href=\"https://zorbachin.github.io/ge-hub/vote/?issue=2026-12&amp;choice=tech-tips\" style=\"display:inline-block;margin:0 8px 10px 0;padding:12px 18px;background:{{primary}};color:{{accent}};border-radius:8px;font-weight:700;text-decoration:none;font-size:15px;\">Tech tips</a><a href=\"https://zorbachin.github.io/ge-hub/vote/?issue=2026-12&amp;choice=tech-news\" style=\"display:inline-block;margin:0 8px 10px 0;padding:12px 18px;background:{{primary}};color:{{accent}};border-radius:8px;font-weight:700;text-decoration:none;font-size:15px;\">Tech news</a><a href=\"https://zorbachin.github.io/ge-hub/vote/?issue=2026-12&amp;choice=inspiring\" style=\"display:inline-block;margin:0 8px 10px 0;padding:12px 18px;background:{{primary}};color:{{accent}};border-radius:8px;font-weight:700;text-decoration:none;font-size:15px;\">Inspiring stories</a>"
-      ]
-    },
-    {
-      "kicker": "03 · New on the label",
-      "title": "The team is growing",
-      "images": [],
-      "body": [
-        "Israeli product and marketing pros are joining us to lead new projects and initiatives. Native Hebrew, local nuance, and people who've built and launched things themselves.",
-        "That frees the two of us to go deep where it counts, and it means 2027 is going to be louder."
+        "A client with 3 partners needed some name options for their company, so Etan built them a voting app. Each partner picked their favorites, so nobody could see anyone else's pick until the votes are all in. They got a result faster than an Israeli election ever could.",
+        "Now it's your time to vote. What do you want more of in this newsletter?"
+      ],
+      "buttons": [
+        {
+          "label": "Tutorials",
+          "url": "https://zorbachin.github.io/ge-hub/vote/?issue=2026-12&amp;choice=tutorials"
+        },
+        {
+          "label": "Tech tips",
+          "url": "https://zorbachin.github.io/ge-hub/vote/?issue=2026-12&amp;choice=tech-tips"
+        },
+        {
+          "label": "Tech news",
+          "url": "https://zorbachin.github.io/ge-hub/vote/?issue=2026-12&amp;choice=tech-news"
+        },
+        {
+          "label": "Inspiring stories",
+          "url": "https://zorbachin.github.io/ge-hub/vote/?issue=2026-12&amp;choice=inspiring"
+        }
       ]
     }
   ],
